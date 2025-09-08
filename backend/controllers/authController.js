@@ -14,7 +14,7 @@ export const loginTeacher = async (req, res) => {
     if (!teacher) return res.status(400).json({ message: "Invalid credentials" });
 
     // Compare password
-    const isMatch = await.compare(password, teacher.password);
+    const isMatch = await compare(password, teacher.password);
     if (!isMatch) return res.status(400).json({ message: "Invalid credentials" });
 
     res.status(200).json({
